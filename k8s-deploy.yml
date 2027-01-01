@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dpm
-        image: fahmirazdan/dpm:f52df3c213bc43c2482dc97a1f0f5410afc93e78
+        image: fahmirazdan/dpm:ddb32e74c0c3edef8f1f15f2b825db48bc703b36
         ports:
         - containerPort: 8000
 ---
