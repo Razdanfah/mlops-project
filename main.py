@@ -5,6 +5,7 @@ import numpy as np
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
+from prometheus_fastapi_instrumentator import Instrumentator
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "diabetes_model.pkl"
@@ -15,6 +16,8 @@ app = FastAPI(
     description="A simple ML inference service with an integrated dashboard.",
     version="1.1.0",
 )
+
+Instrumentator().instrument(app).expose(app)
 
 # Keep the model loaded once when the API process starts.
 model = joblib.load(MODEL_PATH)
