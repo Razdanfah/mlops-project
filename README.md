@@ -24,3 +24,5 @@ Open `http://localhost:8000` for the Pulse dashboard and `http://localhost:8000/
 The dashboard checks `GET /health` and submits predictions to `POST /predict`. It is served from the same origin, so no separate frontend server or CORS configuration is needed. The existing Dockerfile copies the dashboard directory into the image; ensure `diabetes_model.pkl` exists in the Docker build context before building.
 
 > **Important:** This is an educational demonstration. Predictions are not medical diagnoses and must not be used for clinical decisions. The dashboard does not invent accuracy, confidence, latency, or live infrastructure metrics that the API does not provide.
+
+Kubernetes deployment automated using GitHub Actions and Argo CD.
